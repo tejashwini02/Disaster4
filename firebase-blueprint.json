@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Coordinator profile and workspace initialization state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["coordinator", "admin"] },
+        "department": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "department", "seeded", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact details for a coordinator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Emergency": {
+      "title": "Emergency",
+      "description": "Active or monitored emergency incident.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "disasterType": { "type": "string", "enum": ["Flood", "Cyclone", "Earthquake", "Landslide", "Wildfire", "Supply Disruption"] },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "locationName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "affectedPeople": { "type": "integer" },
+        "severity": { "type": "string", "enum": ["Critical", "High", "Moderate", "Low"] },
+        "status": { "type": "string", "enum": ["Active", "Contained", "Monitoring", "Resolved"] },
+        "requiredSupplies": { "type": "array", "description": "Up to 10 required supply categories" },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "disasterType", "region", "locationName", "lat", "lng", "affectedPeople", "severity", "status", "requiredSupplies", "notes", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "SupplyItem": {
+      "title": "SupplyItem",
+      "description": "Relief supply inventory record at a regional warehouse.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Food Packets", "Drinking Water", "First-Aid Kits", "Medicines", "Blankets", "Emergency Equipment"] },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "availableQty": { "type": "integer" },
+        "requiredQty": { "type": "integer" },
+        "warehouseName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "stockStatus": { "type": "string", "enum": ["Adequate", "Low Stock", "Critical Shortage"] },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "unit", "availableQty", "requiredQty", "warehouseName", "region", "lat", "lng", "supplierId", "supplierName", "stockStatus", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Regional supplier hub in the relief supply network.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "specialties": { "type": "array", "description": "Up to 8 supply categories" },
+        "reliabilityScore": { "type": "integer" },
+        "leadTimeHours": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Verified", "Active", "Capacity Limited", "Offline"] },
+        "dispatchHubCode": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "region", "lat", "lng", "specialties", "reliabilityScore", "leadTimeHours", "status", "dispatchHubCode", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Relief vehicle asset tracked across active sectors.",
+      "type": "object",
+      "properties": {
+        "callSign": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "vehicleType": { "type": "string", "enum": ["Heavy Truck", "Rescue Boat", "Medical Van", "Cargo Helicopter", "Refrigerated Unit"] },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "currentLocation": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "capacityKg": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Available", "En Route", "Loading", "Delayed", "Maintenance"] },
+        "assignedRequestId": { "type": "string", "maxLength": 128 },
+        "etaMinutes": { "type": "integer" },
+        "fuelPercent": { "type": "integer" },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callSign", "vehicleType", "region", "currentLocation", "lat", "lng", "capacityKg", "status", "assignedRequestId", "etaMinutes", "fuelPercent", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ReliefRequest": {
+      "title": "ReliefRequest",
+      "description": "Relief supply request and delivery lifecycle record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "emergencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "emergencyTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "destinationName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "supplyCategory": { "type": "string", "enum": ["Food Packets", "Drinking Water", "First-Aid Kits", "Medicines", "Blankets", "Emergency Equipment"] },
+        "quantity": { "type": "integer" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Assigned", "In Transit", "Delivered", "Delayed"] },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "vehicleId": { "type": "string", "maxLength": 128 },
+        "vehicleCallSign": { "type": "string", "maxLength": 80 },
+        "routeSummary": { "type": "string", "maxLength": 300 },
+        "routeVerifiedByHuman": { "type": "boolean" },
+        "humanApprovedBy": { "type": "string", "maxLength": 140 },
+        "estimatedMinutes": { "type": "integer" },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "emergencyId", "emergencyTitle", "destinationName", "region", "lat", "lng", "supplyCategory", "quantity", "unit", "priority", "status", "supplierId", "supplierName", "vehicleId", "vehicleCallSign", "routeSummary", "routeVerifiedByHuman", "humanApprovedBy", "estimatedMinutes", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "RoutePlan": {
+      "title": "RoutePlan",
+      "description": "Evaluated corridor route requiring human verification before safe designation.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "originName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "originLat": { "type": "number" },
+        "originLng": { "type": "number" },
+        "destName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "destLat": { "type": "number" },
+        "destLng": { "type": "number" },
+        "midLat": { "type": "number" },
+        "midLng": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "estimatedMinutes": { "type": "integer" },
+        "hazardStatus": { "type": "string", "enum": ["Clear (Unverified)", "Flood Risk", "Bridge Damage", "Blocked", "Human Verified"] },
+        "riskLevel": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "humanVerified": { "type": "boolean" },
+        "verifiedBy": { "type": "string", "maxLength": 140 },
+        "advisoryNote": { "type": "string", "maxLength": 600 },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "originName", "originLat", "originLng", "destName", "destLat", "destLng", "midLat", "midLng", "distanceKm", "estimatedMinutes", "hazardStatus", "riskLevel", "humanVerified", "verifiedBy", "advisoryNote", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AgentLog": {
+      "title": "AgentLog",
+      "description": "Structured agent coordination log and human approval audit trail.",
+      "type": "object",
+      "properties": {
+        "agentName": { "type": "string", "enum": ["Emergency Monitoring", "Supply Chain", "Route Planning", "Vehicle Coordination", "Resource Optimisation", "Coordination Agent"] },
+        "actionSummary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "severity": { "type": "string", "enum": ["Info", "Warning", "Critical", "Approval Required"] },
+        "requiresHumanApproval": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["N/A", "Pending Approval", "Approved", "Rejected"] },
+        "approvedBy": { "type": "string", "maxLength": 140 },
+        "payloadSummary": { "type": "string", "maxLength": 4000 },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "isSimulated": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentName", "actionSummary", "severity", "requiresHumanApproval", "approvalStatus", "approvedBy", "payloadSummary", "linkedEntityId", "isSimulated", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Coordinator profiles and workspace initialization flags."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII contact information for a coordinator."
+    },
+    "/emergencies/{emergencyId}": {
+      "schema": { "$ref": "#/entities/Emergency" },
+      "description": "Emergency incidents tracked by RESQ."
+    },
+    "/supplies/{supplyId}": {
+      "schema": { "$ref": "#/entities/SupplyItem" },
+      "description": "Regional supply inventory and stock status."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Verified regional relief suppliers."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Relief fleet vehicles and live status."
+    },
+    "/reliefRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ReliefRequest" },
+      "description": "Relief supply requests and dispatch workflows."
+    },
+    "/routes/{routeId}": {
+      "schema": { "$ref": "#/entities/RoutePlan" },
+      "description": "Corridor route evaluations and human verification state."
+    },
+    "/agentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AgentLog" },
+      "description": "Multi-agent analysis outputs and human-in-the-loop approval logs."
+    }
+  }
+}

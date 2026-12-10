@@ -1,0 +1,6 @@
+{
+  "name": "RESQ",
+  "description": "Intelligent Emergency Response & Resource Coordination platform powered by collaborative AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
